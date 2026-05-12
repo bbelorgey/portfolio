@@ -1,4 +1,3 @@
-// Carte projet individuelle — rendue depuis le tableau `projects` de content.js
 export default function ProjectCard({ project }) {
   const { title, description, stack, live, github, badge, featured } = project;
 
@@ -10,7 +9,20 @@ export default function ProjectCard({ project }) {
       : "bg-deep-blue/10 text-deep-blue";
 
   return (
-    <article className="group relative flex flex-col rounded-xl border border-hairline bg-white p-6 transition hover:border-cobalt/40 hover:shadow-lg">
+    <article
+      className={`group relative flex flex-col rounded-xl border bg-white p-6 transition hover:shadow-lg ${
+        featured
+          ? "border-cobalt/30 hover:border-cobalt/60"
+          : "border-hairline hover:border-cobalt/40"
+      }`}
+    >
+      {featured && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-0.5 rounded-t-xl bg-cobalt"
+        />
+      )}
+
       <div className="flex items-center justify-between gap-3">
         <span
           className={`rounded-full px-3 py-1 text-xs font-medium ${badgeStyles}`}
@@ -18,7 +30,7 @@ export default function ProjectCard({ project }) {
           {badge}
         </span>
         {featured && (
-          <span className="text-xs font-medium text-accent">★ Projet phare</span>
+          <span className="text-xs font-medium text-cobalt">Projet phare</span>
         )}
       </div>
 
@@ -44,9 +56,13 @@ export default function ProjectCard({ project }) {
             href={live}
             target="_blank"
             rel="noreferrer noopener"
-            className="text-cobalt underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1 text-cobalt underline-offset-4 hover:underline"
           >
-            Voir en ligne →
+            Voir en ligne
+            <svg viewBox="0 0 16 16" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
+              <path d="M6.22 8.72a.75.75 0 001.06 1.06l5.22-5.22v1.69a.75.75 0 001.5 0V3a.75.75 0 00-.75-.75H9.75a.75.75 0 000 1.5h1.69L6.22 8.72z"/>
+              <path d="M3.5 6.75A.75.75 0 002 6.75V13a1 1 0 001 1h6.25a.75.75 0 000-1.5H3.5V6.75z"/>
+            </svg>
           </a>
         ) : (
           <span className="text-muted/60">Pas de démo en ligne</span>
@@ -55,9 +71,13 @@ export default function ProjectCard({ project }) {
           href={github}
           target="_blank"
           rel="noreferrer noopener"
-          className="text-deep-blue underline-offset-4 hover:underline"
+          className="inline-flex items-center gap-1 text-deep-blue underline-offset-4 hover:underline"
         >
-          Code GitHub →
+          Code GitHub
+          <svg viewBox="0 0 16 16" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
+            <path d="M6.22 8.72a.75.75 0 001.06 1.06l5.22-5.22v1.69a.75.75 0 001.5 0V3a.75.75 0 00-.75-.75H9.75a.75.75 0 000 1.5h1.69L6.22 8.72z"/>
+            <path d="M3.5 6.75A.75.75 0 002 6.75V13a1 1 0 001 1h6.25a.75.75 0 000-1.5H3.5V6.75z"/>
+          </svg>
         </a>
       </div>
     </article>

@@ -31,3 +31,8 @@ body {
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+/* Offset scroll pour le header sticky (~48px) */
+section[id] {
+  scroll-margin-top: 56px;
+}

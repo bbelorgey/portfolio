@@ -3,42 +3,85 @@
 
 export const hero = {
   name: "Bruno Belorgey",
-  title: "Développeur Full Stack JavaScript",
+  title: "Développeur Freelance Full Stack JavaScript",
   subtitle: "Angular · Node.js · React · IA augmenté (Claude Code)",
   tagline: "7 ans en production · 12 APIs intégrées · 300 contrats/mois",
+  availability: "Disponible maintenant",
+  remote: "Full remote · France",
 };
+
+export const missions = [
+  {
+    id: "api",
+    title: "Intégration API & tunnel de souscription",
+    description:
+      "Connexion à des APIs partenaires (REST, SOAP), tunnel devis → souscription → signature électronique. Livraison production avec gestion d'erreurs, retry, et documentation.",
+    deliverable: "1–3 semaines",
+  },
+  {
+    id: "outil-metier",
+    title: "Outil métier React / Angular",
+    description:
+      "Interface backoffice ou CRM sur mesure : composants réutilisables, formulaires complexes, gestion de rôles, exports. Architecture maintenable sur le long terme.",
+    deliverable: "2–6 semaines",
+  },
+  {
+    id: "automatisation",
+    title: "Automatisation & scraping",
+    description:
+      "Robots Puppeteer, tâches planifiées, pipelines AWS SQS/S3. J'automatise les processus manuels répétitifs qui coûtent du temps à vos équipes opérationnelles.",
+    deliverable: "3–10 jours",
+  },
+  {
+    id: "ia",
+    title: "Développement augmenté IA",
+    description:
+      "En production avec Claude Code depuis 2024 — livraison 2-3× plus rapide, qualité code maintenue. Idéal pour les sprints courts, MVPs ou équipes en sous-effectif.",
+    deliverable: "Sur devis",
+  },
+];
 
 export const projects = [
   {
-    id: "cv-generator",
-    title: "Générateur de CV ciblé & Lettre de motivation",
+    id: "guerir",
+    title: "Retrouver le Calme — Cohérence cardiaque",
     description:
-      "Application React qui analyse une offre d'emploi et génère un CV reformulé + lettre de motivation personnalisée via l'API Anthropic. Backend serverless sécurisé, rate limiting, déploiement CI/CD automatique.",
-    stack: ["React", "API Anthropic", "Vercel Serverless", "CI/CD"],
-    live: "https://cv-generator-peach.vercel.app",
-    github: "https://github.com/bbelorgey/cv-generator",
+      "PWA installable sans app store : programme de cohérence cardiaque 28 jours avec exercices guidés et sons. Fonctionne 100% hors-ligne via Service Worker. Architecture vanilla JS — zéro dépendance, bundle < 50 Ko.",
+    stack: ["PWA", "Service Worker", "HTML/CSS/JS", "Vercel"],
+    live: "https://guerir.vercel.app",
+    github: "https://github.com/bbelorgey/guerir",
     badge: "En production",
     featured: true,
   },
   {
-    id: "easy-bike",
-    title: "Easy Bike — Stations VélÔToulouse en temps réel",
+    id: "easybike",
+    title: "EasyBike — Vélos libres en temps réel",
     description:
-      "Application React affichant l'état des stations de vélos en temps réel. Projet de formation Wild Code School 2018.",
-    stack: ["React", "API JCDecaux", "Google Maps"],
-    live: null,
-    github: "https://github.com/bbelorgey/toulouse-0918-js-easybike",
-    badge: "Projet formation",
+      "Webapp cartographique temps réel : stations de vélos en libre-service sur plusieurs villes françaises. Zustand + React Query pour le state et cache, Leaflet avec clustering. Ville paramétrable par URL query string.",
+    stack: ["React", "TypeScript", "Leaflet", "Zustand", "React Query", "Tailwind"],
+    live: "https://easybike.vercel.app/?city=amiens",
+    github: "https://github.com/bbelorgey/easybike",
+    badge: "En production",
   },
   {
-    id: "portfolio",
-    title: "Ce portfolio",
+    id: "calcimmo",
+    title: "CalcImmo — Simulateur de prêt immobilier",
     description:
-      "Site portfolio construit en Next.js, déployé sur Vercel avec CI/CD GitHub automatique.",
-    stack: ["Next.js", "Tailwind", "Vercel"],
-    live: null,
-    github: "https://github.com/bbelorgey/portfolio",
-    badge: "Open source",
+      "Trois outils en un : mensualités, durée optimale et capacité d'achat. Architecture Redux Toolkit, formulaires interactifs avec sliders, calculs d'amortissement complets incluant le prêt à taux zéro.",
+    stack: ["React", "Redux Toolkit", "Vite", "SCSS", "React Router"],
+    live: "https://dispofireact.vercel.app",
+    github: "https://github.com/bbelorgey/dispofireact",
+    badge: "En production",
+  },
+  {
+    id: "cv-generator-form",
+    title: "CV Generator — Stepper Angular 21",
+    description:
+      "Formulaire Angular 21 en 4 étapes connecté à une API de génération IA. FormArray dynamique, validation croisée de dates, Angular Signals pour le state cross-composants, aperçu temps réel du CV pendant la saisie.",
+    stack: ["Angular 21", "TypeScript", "Signals", "Reactive Forms", "Tailwind"],
+    live: "https://cv-generator-form.vercel.app/step1",
+    github: "https://github.com/bbelorgey/cv-generator-form",
+    badge: "En production",
   },
 ];
 
@@ -82,9 +125,12 @@ export const stack = {
 };
 
 export const contact = {
-  cdi: "Disponible pour un poste de développeur Full Stack JS dans une équipe à taille humaine. Mobilité nationale.",
+  intro:
+    "Une intégration API à réaliser, un outil métier à construire ou un sprint à accélérer ? Parlons-en.",
+  responseTime: "Réponse sous 24h · Disponible maintenant",
+  cdi: "Ouvert à un poste Full Stack JS dans une équipe produit à taille humaine. Mobilité nationale.",
   freelance:
-    "Disponible pour des missions : maintenance évolutive, intégration API, développement augmenté IA. Télétravail ou déplacement selon mission.",
+    "Missions : intégration API, outil métier React/Angular, automatisation, dev augmenté IA. Full remote ou déplacement.",
   email: "bruno.belorgey@laposte.net",
   linkedin: "https://linkedin.com/in/brunobelorgey",
   linkedinLabel: "linkedin.com/in/brunobelorgey",

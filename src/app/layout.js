@@ -8,13 +8,13 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Bruno Belorgey — Développeur Full Stack JavaScript",
+  title: "Bruno Belorgey — Développeur Freelance Full Stack JavaScript",
   description:
-    "Développeur Full Stack JavaScript (Angular · Node.js · React). 7 ans en production, 12 APIs intégrées, IA augmenté Claude Code. Disponible CDI et freelance.",
+    "Développeur Freelance Full Stack JavaScript (Angular · Node.js · React). 7 ans en production, 12 APIs intégrées, IA augmenté Claude Code. Disponible maintenant, full remote.",
   openGraph: {
-    title: "Bruno Belorgey — Développeur Full Stack JavaScript",
+    title: "Bruno Belorgey — Développeur Freelance Full Stack JavaScript",
     description:
-      "7 ans en production · 12 APIs intégrées · 300 contrats/mois. Disponible CDI et freelance.",
+      "Disponible maintenant · 7 ans en production · 12 APIs intégrées · 300 contrats/mois. Full remote.",
     locale: "fr_FR",
     type: "website",
   },

@@ -3,18 +3,18 @@ import ProjectCard from "./ProjectCard";
 
 export default function Projects() {
   return (
-    <section id="projets" className="px-6 py-20 sm:py-28">
+    <section id="projets" className="bg-deep-blue/[0.03] px-6 py-12 sm:py-16">
       <div className="mx-auto max-w-5xl">
-        <header className="mb-12">
+        <header className="mb-10">
           <p className="text-sm font-medium uppercase tracking-widest text-cobalt">
             Projets
           </p>
           <h2 className="mt-3 text-3xl font-semibold text-deep-blue sm:text-4xl">
-            Trois projets qui parlent plus qu&apos;un CV
+            Quatre projets, tous déployés en production
           </h2>
         </header>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2">
           {projects.map((p) => (
             <ProjectCard key={p.id} project={p} />
           ))}
