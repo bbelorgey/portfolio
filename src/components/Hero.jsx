@@ -30,10 +30,8 @@ export default function Hero() {
           <span className="text-sm text-muted">{hero.remote}</span>
         </div>
 
-        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-deep-blue sm:text-6xl">
-          {hero.name}
-        </h1>
-        <p className="mt-4 text-2xl font-light text-ink sm:text-3xl">
+        <h1 className="sr-only">{hero.name}</h1>
+        <p className="mt-6 text-3xl font-semibold tracking-tight text-deep-blue sm:text-5xl">
           {hero.title}
         </p>
         <p className="mt-3 text-base text-muted sm:text-lg">{hero.subtitle}</p>
