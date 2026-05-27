@@ -28,42 +28,69 @@ const MissionIcon = ({ id }) => {
 };
 
 export default function Missions() {
+  const [featuredMission, ...otherMissions] = missions;
+
   return (
     <section id="missions" className="px-6 py-12 sm:py-16">
       <div className="mx-auto max-w-5xl">
         <header className="mb-10">
           <p className="text-sm font-medium uppercase tracking-widest text-cobalt">
-            Missions
+            Prestations
           </p>
-          <h2 className="mt-3 text-3xl font-semibold text-deep-blue sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-semibold text-deep-blue sm:text-4xl">
             Ce que je construis pour vous
           </h2>
         </header>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          {missions.map((m) => (
-            <div
-              key={m.id}
-              className="flex flex-col rounded-xl border border-hairline bg-white p-6 transition hover:border-cobalt/40 hover:shadow-sm"
-            >
-              <div className="flex items-start gap-3">
+        <div className="space-y-5">
+          {/* Mission principale — full width, layout horizontal sur md+ */}
+          <div className="rounded-xl border border-cobalt/20 bg-cobalt/[0.02] p-6 transition hover:border-cobalt/40 hover:shadow-sm sm:p-8">
+            <div className="flex flex-col gap-5 md:flex-row md:items-start md:gap-10">
+              <div className="flex items-start gap-3 md:w-60 md:shrink-0">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cobalt/10 text-cobalt">
-                  <MissionIcon id={m.id} />
+                  <MissionIcon id={featuredMission.id} />
                 </span>
-                <h3 className="pt-1.5 text-base font-semibold text-deep-blue leading-snug">
-                  {m.title}
-                </h3>
+                <div>
+                  <h3 className="font-display text-base font-semibold leading-snug text-deep-blue">
+                    {featuredMission.title}
+                  </h3>
+                  <span className="mt-2 inline-block rounded-md bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
+                    {featuredMission.deliverable}
+                  </span>
+                </div>
               </div>
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">
-                {m.description}
+              <p className="text-sm leading-relaxed text-muted md:flex-1 md:pt-1">
+                {featuredMission.description}
               </p>
-              <div className="mt-5">
-                <span className="inline-block rounded-md bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
-                  {m.deliverable}
-                </span>
-              </div>
             </div>
-          ))}
+          </div>
+
+          {/* Missions secondaires — 3 colonnes */}
+          <div className="grid gap-5 sm:grid-cols-3">
+            {otherMissions.map((m) => (
+              <div
+                key={m.id}
+                className="flex flex-col rounded-xl border border-hairline bg-white p-6 transition hover:border-cobalt/40 hover:shadow-sm"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cobalt/10 text-cobalt">
+                    <MissionIcon id={m.id} />
+                  </span>
+                  <h3 className="pt-1.5 font-display text-sm font-semibold leading-snug text-deep-blue">
+                    {m.title}
+                  </h3>
+                </div>
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">
+                  {m.description}
+                </p>
+                <div className="mt-5">
+                  <span className="inline-block rounded-md bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
+                    {m.deliverable}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

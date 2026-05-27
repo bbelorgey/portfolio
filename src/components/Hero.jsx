@@ -9,7 +9,12 @@ export default function Hero() {
       {/* Dot pattern background */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 [background-image:radial-gradient(circle,#e2e8f0_1px,transparent_1px)] [background-size:28px_28px] opacity-70"
+        className="absolute inset-0 -z-10 [background-image:radial-gradient(circle,#e2e8f0_1px,transparent_1px)] [background-size:28px_28px] opacity-50"
+      />
+      {/* Soft cobalt glow — top right */}
+      <div
+        aria-hidden="true"
+        className="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-cobalt/5 blur-3xl"
       />
       {/* Fade bottom */}
       <div
@@ -30,8 +35,10 @@ export default function Hero() {
           <span className="text-sm text-muted">{hero.remote}</span>
         </div>
 
-        <h1 className="sr-only">{hero.name}</h1>
-        <p className="mt-6 text-3xl font-semibold tracking-tight text-deep-blue sm:text-5xl">
+        <h1 className="mt-6 font-display text-5xl font-bold tracking-tight text-deep-blue sm:text-7xl">
+          {hero.name}
+        </h1>
+        <p className="mt-5 font-display text-xl font-light text-ink/80 sm:text-2xl">
           {hero.title}
         </p>
         <p className="mt-3 text-base text-muted sm:text-lg">{hero.subtitle}</p>

@@ -1,5 +1,5 @@
 export default function ProjectCard({ project }) {
-  const { title, description, stack, live, github, badge, featured } = project;
+  const { title, description, stack, live, github, badge, impact, featured } = project;
 
   const badgeStyles =
     badge === "En production"
@@ -10,10 +10,10 @@ export default function ProjectCard({ project }) {
 
   return (
     <article
-      className={`group relative flex flex-col rounded-xl border bg-white p-6 transition hover:shadow-lg ${
+      className={`group relative flex flex-col rounded-xl border p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${
         featured
-          ? "border-cobalt/30 hover:border-cobalt/60"
-          : "border-hairline hover:border-cobalt/40"
+          ? "border-cobalt/30 bg-cobalt/[0.02] hover:border-cobalt/60"
+          : "border-hairline bg-white hover:border-cobalt/40"
       }`}
     >
       {featured && (
@@ -34,8 +34,8 @@ export default function ProjectCard({ project }) {
         )}
       </div>
 
-      <h3 className="mt-5 text-xl font-semibold text-deep-blue">{title}</h3>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+      <h3 className="mt-5 font-display text-xl font-semibold text-deep-blue">{title}</h3>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/70">
         {description}
       </p>
 
@@ -49,6 +49,15 @@ export default function ProjectCard({ project }) {
           </li>
         ))}
       </ul>
+
+      {impact && (
+        <div className="mt-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+            {impact}
+          </span>
+        </div>
+      )}
 
       <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
         {live ? (
