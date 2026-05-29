@@ -94,6 +94,16 @@ export const projects = [
     github: "https://github.com/bbelorgey/cv-generator-form",
     badge: "En production",
   },
+  {
+    id: "sante-plus",
+    title: "Santé+ — Comparateur mutuelles",
+    description:
+      "Recréation from scratch d'un comparateur d'assurance santé en 4 étapes : composition du foyer, profil des membres, besoins de couverture, affichage des offres. Angular 17 standalone, Angular Signals pour le state, API publique geo.api.gouv.fr pour l'autocomplete ville — zéro backend propriétaire. 12 assureurs mockés avec filtre et tri.",
+    stack: ["Angular 17", "TypeScript", "Signals", "Tailwind CSS", "Standalone"],
+    live: "https://comparateur-iota-sooty.vercel.app/",
+    github: "https://github.com/bbelorgey/comparateur",
+    badge: "En production",
+  },
 ];
 
 export const experience = {
